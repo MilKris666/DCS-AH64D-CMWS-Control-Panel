@@ -4,6 +4,7 @@
 // **************************** 
 
 // THIS SKETCH ONLY RUNS WITH AN ARDUINO MEGA!
+// Check out the How-To.pdf für detailed wiring infos! 
 
 #include <Arduino.h>
 #include <U8g2lib.h>
@@ -74,22 +75,22 @@ const uint8_t PIN_CMWS_AFT_R_BRT    = 25;
 const uint8_t PIN_CMWS_AFT_L_BRT    = 26;
 const uint8_t PIN_CMWS_FWD_L_BRT    = 27;
 
-// R light, bright (orange) - Mask 0x0100
+// R light, bright (orange)
 DcsBios::LED pltCmwsRBrtL(0x873e, 0x0100, PIN_CMWS_R_BRT);
 
-// D light, bright (orange) - Mask 0x0400
+// D light, bright (orange)
 DcsBios::LED pltCmwsDBrtL(0x873e, 0x0400, PIN_CMWS_D_BRT);
 
-// Forward right sector lights, bright (orange) - Mask 0x8000
+// Forward right sector lights, bright (orange)
 DcsBios::LED pltCmwsFwdRightBrtL(0x873e, 0x8000, PIN_CMWS_FWD_R_BRT);
 
-// Forward left sector lights, bright (orange) - Mask 0x1000
+// Forward left sector lights, bright (orange) 
 DcsBios::LED pltCmwsFwdLeftBrtL(0x873e, 0x1000, PIN_CMWS_FWD_L_BRT);
 
-// Aft right sector lights, bright (orange) - Mask 0x4000
+// Aft right sector lights, bright (orange) 
 DcsBios::LED pltCmwsAftRightBrtL(0x873e, 0x4000, PIN_CMWS_AFT_R_BRT);
 
-// Aft left sector lights, bright (orange) - Mask 0x2000
+// Aft left sector lights, bright (orange)
 DcsBios::LED pltCmwsAftLeftBrtL(0x873e, 0x2000, PIN_CMWS_AFT_L_BRT);
 
 // INPUT PIN MAPPING (Mega)
@@ -111,16 +112,16 @@ const uint8_t PIN_CMWS_VOL_A   = 38;
 const uint8_t PIN_CMWS_VOL_B   = 39;
 
 // DCS-BIOS INPUTS 
-// Switches (wired to GND, use internal pullups)
+// Switches
 DcsBios::Switch2Pos pltCmwsArm("PLT_CMWS_ARM", PIN_CMWS_ARM);
 DcsBios::Switch2Pos pltCmwsBypass("PLT_CMWS_BYPASS", PIN_CMWS_BYPASS);
 DcsBios::Switch2Pos pltCmwsJett("PLT_CMWS_JETT", PIN_CMWS_JETT);
 DcsBios::Switch2Pos pltCmwsMode("PLT_CMWS_MODE", PIN_CMWS_MODE);
 
-// 3-pos: OFF/ON/TEST (two pins)
+// 3-pos: OFF/ON/TEST 
 DcsBios::Switch3Pos pltCmwsPw("PLT_CMWS_PW", PIN_CMWS_PW_A, PIN_CMWS_PW_B);
 
-// Encoders (common to GND, two phases)
+// Encoders 
 DcsBios::RotaryEncoder pltCmwsLamp("PLT_CMWS_LAMP", "-3200", "+3200", PIN_CMWS_LAMP_A, PIN_CMWS_LAMP_B);
 DcsBios::RotaryEncoder pltCmwsVol ("PLT_CMWS_VOL",  "-3200", "+3200", PIN_CMWS_VOL_A,  PIN_CMWS_VOL_B);
 
@@ -129,7 +130,7 @@ void drawTwoLines(const char* top, const char* bottom) {
   u8g2.clearBuffer();
   u8g2.setFont(u8g2_font_10x20_tr);
 
-  const int xOffset = 64;   // alles um 64 Pixel nach rechts
+  const int xOffset = 64; 
   const int yTop = 24;
   const int yBot = 56;
 
