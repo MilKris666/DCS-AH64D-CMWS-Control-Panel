@@ -2,6 +2,8 @@
 
 ![Alt text](overview.jpg)
 
+**My projects have been downloaded thousands of times in the past. Providing the files and creating a guide is very time-consuming. I have decided to offer the 3D files only for a small fee from now on. https://cults3d.com/de/modell-3d/spiel/ah-64d-cmws**
+
 This is my **CMWS (Common Missile Warning System) Control Panel** build for the DCS AH-64D Apache.
 
 The panel is driven by by **DCS BIOS (Skunkworks)** an **Arduino Mega** and a **1.3” OLED display** . The Mega is required because the Uno simply doesn’t have enough RAM to run my code reliably - save yourself the headache and go straight to the Mega.
